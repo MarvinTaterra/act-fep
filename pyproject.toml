@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "act"
+version = "0.1.0"
+description = "Attenuated conformational tempering: relative free energies on OpenMM from an expanded-ensemble walk with an OPES torsion bias"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<3",
+  "scipy>=1.10",
+  "openmm>=8.1",
+  "pymbar>=4,<5",
+]
+
+[project.optional-dependencies]
+chemistry = ["rdkit"]
+parametrize = ["openff-toolkit", "openff-interchange", "openmmforcefields", "pdbfixer"]
+test = ["pytest>=8"]
+all = ["rdkit", "openff-toolkit", "openff-interchange", "openmmforcefields", "pdbfixer"]
+
+[project.scripts]
+act-verify = "act.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+markers = [
+  "integration: needs RDKit, the OpenFF toolkit or AmberTools",
+  "gpu: needs an OpenMM CUDA platform",
+  "slow: runs a short simulation",
+]
